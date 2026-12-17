@@ -1,9 +1,9 @@
-package moe.nova.playground;
+package moe.nova.playground.http;
 
+import moe.nova.util.StringHttpClientResponseHandler;
 import org.apache.hc.client5.http.async.methods.*;
 import org.apache.hc.client5.http.fluent.Request;
 import org.apache.hc.client5.http.impl.async.HttpAsyncClients;
-import org.apache.hc.client5.http.impl.classic.BasicHttpClientResponseHandler;
 import org.apache.hc.client5.http.impl.classic.HttpClients;
 import org.apache.hc.core5.concurrent.FutureCallback;
 import org.apache.hc.core5.http.message.StatusLine;
@@ -19,7 +19,7 @@ public class ApacheHttpTest {
             var bodyStr = Request.get("https://www.baidu.com")
                     .viaProxy("http://127.0.0.1:7890")
                     .execute(client)
-                    .handleResponse(new BasicHttpClientResponseHandler());
+                    .handleResponse(new StringHttpClientResponseHandler());
             IO.println(bodyStr);
 
 

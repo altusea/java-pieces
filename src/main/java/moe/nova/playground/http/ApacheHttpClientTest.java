@@ -1,10 +1,10 @@
 package moe.nova.playground.http;
 
+import moe.nova.util.StringHttpClientResponseHandler;
 import org.apache.hc.client5.http.config.ConnectionConfig;
 import org.apache.hc.client5.http.config.RequestConfig;
 import org.apache.hc.client5.http.cookie.StandardCookieSpec;
 import org.apache.hc.client5.http.fluent.Request;
-import org.apache.hc.client5.http.impl.classic.BasicHttpClientResponseHandler;
 import org.apache.hc.client5.http.impl.classic.HttpClients;
 import org.apache.hc.client5.http.impl.io.PoolingHttpClientConnectionManager;
 import org.apache.hc.client5.http.impl.io.PoolingHttpClientConnectionManagerBuilder;
@@ -24,7 +24,7 @@ public class ApacheHttpClientTest {
 
     static void main() throws IOException {
         try (var client = HttpClients.createDefault()) {
-            String body = client.execute(ClassicRequestBuilder.get().setUri("https://www.baidu.com").build(), new BasicHttpClientResponseHandler());
+            String body = client.execute(ClassicRequestBuilder.get().setUri("https://www.baidu.com").build(), new StringHttpClientResponseHandler());
             IO.println(body);
         } catch (IOException e) {
             throw new RuntimeException(e);
@@ -53,11 +53,11 @@ public class ApacheHttpClientTest {
                         .build())
                 .build();
         client.close();
-        client.execute(ClassicRequestBuilder.get().setUri("https://www.baidu.com").build(), new BasicHttpClientResponseHandler());
+        client.execute(ClassicRequestBuilder.get().setUri("https://www.baidu.com").build(), new StringHttpClientResponseHandler());
         IO.println(connManager.isClosed());
 
         var response = Request.get("https://www.baidu.com")
                 .execute();
-        IO.println(response.handleResponse(new BasicHttpClientResponseHandler()));
+        IO.println(response.handleResponse(new StringHttpClientResponseHandler()));
     }
 }

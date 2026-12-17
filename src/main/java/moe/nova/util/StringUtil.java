@@ -8,7 +8,9 @@ import java.util.stream.Collectors;
 
 public class StringUtil {
 
-    /** 10位数字 + 3位大写字母或数字 + 6位或9位数字 */
+    /**
+     * 10位数字 + 3位大写字母或数字 + 6位或9位数字
+     */
     private static final Pattern CODE_PATTERN = Pattern.compile("\\d{10}[A-Z0-9]{3}(\\d{6}|\\d{9})");
 
     public static String removeWhitespaces(final String input) {
