@@ -1,0 +1,7 @@
+# alint configuration — see https://alint.org/docs/
+# Run `alint check`, `alint check --changed`, or `alint fix --dry-run`.
+version: 1
+
+extends:
+  - alint://bundled/oss-baseline@v1
+  - alint://bundled/java@v1
